@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rennie Library – Document Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- FRONT PAGE -->
+  <div id="frontPage" class="front-page">
+    <div class="front-card">
+      <div class="front-badge">📚 Digital Repository</div>
+      <h1 class="front-title">DOCUMENT MANAGEMENT<br>DASHBOARD</h1>
+      <p class="front-sub">Ingest, organise &amp; retrieve PDFs</p>
+      <p class="front-desc">Upload PDFs into named folders. Files stay permanently. Visitors can browse and download freely.</p>
+      <div class="front-meta">
+        <span><strong>Atupa Blessing Oyinkansola</strong></span>
+        <span class="dot">·</span>
+        <span>2023/12520</span>
+        <span class="dot">·</span>
+        <span>Information Technology</span>
+      </div>
+      <button class="enter-btn" id="enterBtn">Open Dashboard →</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboardPage" class="dashboard-page hidden">
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="header-left">
+        <span class="header-logo">📚</span>
+        <div>
+          <div class="header-title">RENNIE LIBRARY</div>
+          <div class="header-tagline">Document Management Dashboard</div>
+        </div>
+      </div>
+      <div class="header-student">
+        <div class="student-name">Atupa Blessing Oyinkansola</div>
+        <div class="student-details">
+          <span>2023/12520</span>
+          <span class="dot">·</span>
+          <span>Information Technology</span>
+        </div>
+      </div>
+      <button class="back-btn" id="backBtn">← Back</button>
+    </header>
+
+    <!-- BODY -->
+    <div class="dashboard-body">
+
+      <!-- INGESTION PANEL -->
+      <aside class="ingestion-panel">
+        <h2 class="panel-heading">Document Ingestion</h2>
+        <p class="panel-hint">Select one or more PDF files to upload.</p>
+        <input type="file" id="fileInput" accept="application/pdf" multiple />
+        <button id="uploadButton" class="upload-btn">Upload</button>
+        <div id="statusBanner" class="status-banner">
+          <span id="statusMessage" class="status-message"></span>
+        </div>
+        <div id="progressBar" class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </aside>
+
+      <!-- REPOSITORY PANEL -->
+      <section class="repository-panel">
+        <div class="repo-header">
+          <h2 class="panel-heading">Repository</h2>
+          <div class="repo-actions">
+            <select id="sortSelect" class="sort-select">
+              <option value="name">Sort: Name</option>
+              <option value="date">Sort: Date</option>
+            </select>
+            <input type="search" id="searchInput" class="search-input" placeholder="Search files…" />
+          </div>
+        </div>
+
+        <div class="bulk-actions">
+          <div class="selection-info">
+            <span id="selectedCount" class="selected-count">0 selected</span>
+            <span id="selectionBadge" class="selection-badge">No selection</span>
+          </div>
+          <div class="bulk-btns">
+            <button id="selectAllButton" class="btn btn-neutral">Select All</button>
+            <button id="downloadSelectedButton" class="btn btn-download">↓ Selected</button>
+            <button id="downloadAllButton" class="btn btn-download">↓ All</button>
+            <button id="deleteSelectedButton" class="btn btn-danger">Delete Selected</button>
+            <button id="clearAllButton" class="btn btn-danger">Clear All</button>
+          </div>
+        </div>
+
+        <ul id="repositoryList" class="repo-list"></ul>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
